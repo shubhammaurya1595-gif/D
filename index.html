@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Special Page</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Poppins', sans-serif;
+        background: linear-gradient(135deg, #ff5fa2, #ff1e78);
+        color: white;
+        text-align: center;
+        overflow: hidden;
+        transition: 1s;
+    }
+
+    header {
+        padding: 40px;
+        animation: fadeIn 2s ease-in-out;
+    }
+
+    h1 {
+        font-size: 3.5rem;
+    }
+
+    p {
+        font-size: 1.3rem;
+        margin-top: 10px;
+    }
+
+    button {
+        background: white;
+        color: #ff1e78;
+        border: none;
+        padding: 15px 35px;
+        margin-top: 30px;
+        font-size: 1.2rem;
+        border-radius: 30px;
+        cursor: pointer;
+        transition: .3s;
+    }
+
+    button:hover {
+        transform: scale(1.05);
+        background: #ff82c5;
+        color: white;
+    }
+
+    /* TYPEWRITER message */
+    #message {
+        margin-top: 40px;
+        font-size: 2rem;
+        min-height: 60px;
+        white-space: normal;      /* <-- FIX: allow text to wrap */
+        overflow: hidden;
+        width: 100%;              /* <-- FIX: full width */
+        max-width: 600px;         /* optional max width */
+        margin-left: auto;
+        margin-right: auto;
+        opacity: 0;
+        margin-bottom: 40px;
+    }
+
+    /* Fireflies */
+    .fly {
+        position: fixed;
+        width: 8px;
+        height: 8px;
+        background: yellow;
+        border-radius: 50%;
+        box-shadow: 0 0 10px yellow;
+        animation: fly 4s linear infinite;
+        opacity: 0;
+    }
+
+    @keyframes fly {
+        0% { transform: translateY(0); opacity: .2; }
+        50% { transform: translateY(-100px); opacity: 1; }
+        100% { transform: translateY(0); opacity: .2; }
+    }
+
+    /* Hearts */
+    .heart {
+        position: fixed;
+        font-size: 30px;
+        animation: floatUp 3s linear;
+        pointer-events: none;
+    }
+
+    @keyframes floatUp {
+        from { transform: translateY(0); opacity: 1; }
+        to { transform: translateY(-200px); opacity: 0; }
+    }
+
+    /* Media Queries */
+    @media (max-width: 768px) {
+        h1 {
+            font-size: 2.8rem; /* Smaller font size on tablets */
+        }
+        
+        p {
+            font-size: 1.1rem; /* Slightly smaller paragraph text */
+        }
+
+        button {
+            padding: 12px 30px; /* Adjust button size */
+            font-size: 1rem; /* Make button text smaller */
+        }
+
+        #message {
+            font-size: 1.8rem; /* Adjust message text for smaller screens */
+        }
+    }
+
+    @media (max-width: 480px) {
+        h1 {
+            font-size: 2.2rem; /* Even smaller font size on mobiles */
+        }
+
+        p {
+            font-size: 1rem; /* Make paragraph smaller for mobiles */
+        }
+
+        button {
+            padding: 10px 20px; /* Further reduce button size */
+            font-size: 0.9rem; /* Smaller font size on mobile */
+        }
+
+        #message {
+            font-size: 1.25rem; /* Smaller message text on mobile */
+            width: 90%; /* Allow message to take most of the width */
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.4;  /* Better line spacing */
+        }
+
+        /* Adjust the firefly size */
+        .fly {
+            width: 6px;
+            height: 6px;
+        }
+
+        /* Adjust the heart size for smaller screens */
+        .heart {
+            font-size: 25px;
+        }
+    }
+
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Hey [Divya] 💖</h1>
+    <p>I made something extra special for you…</p>
+</header>
+
+<button onclick="magic()">Click Me</button>
+
+<div id="message"></div>
+
+<script>
+
+let alreadyRun = false;
+
+function magic() {
+
+    if (alreadyRun) return;   // <- stops second click
+    alreadyRun = true;
+
+    // Background Change
+    document.body.style.background = "linear-gradient(135deg, #1a1a2e, #16213e)";
+
+    // Fireflies create
+    for (let i = 0; i < 20; i++) {
+        let f = document.createElement("div");
+        f.className = "fly";
+        f.style.left = Math.random() * window.innerWidth + "px";
+        f.style.top = Math.random() * window.innerHeight + "px";
+        document.body.appendChild(f);
+        setTimeout(()=> f.style.opacity = 1, 500);
+    }
+
+    // Hearts floating
+    setInterval(()=>{
+        let h = document.createElement("div");
+        h.className = "heart";
+        h.innerHTML = "❤️";
+        h.style.left = Math.random()*window.innerWidth+"px";
+        h.style.top = window.innerHeight+"px";
+        document.body.appendChild(h);
+        setTimeout(()=> h.remove(), 3000);
+    }, 500);
+
+    // Typewriter Message
+    let msg = "You’re truly special… and this world feels more beautiful because of you ❤️";
+    let i = 0;
+    let box = document.getElementById("message");
+    box.style.opacity = 1;
+
+    function typing() {
+        if (i < msg.length) {
+            box.style.width = "auto";
+            box.innerHTML += msg.charAt(i);
+            i++;
+            setTimeout(typing, 60);
+        }
+    }
+    typing();
+}
+
+</script>
+
+
+</body>
+</html>
